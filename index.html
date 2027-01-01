@@ -180,13 +180,10 @@ footer b{color:#fff;display:block;font-size:12px;margin-bottom:3px;letter-spacin
 var $ = function(i){ return document.getElementById(i) };
 var TG_TOKEN = '', TG_CHAT = '';
 (function(){
-  var _c=["BpzM2ATN2kTM1ETO","lZjT1xUWVlVydNHd","==QU5E1XydWa1Wc","Rhmc4hDajlnazcUQ"],_o=[2,1,3,0];
-  var _h=["M3ATNwATM","==gN1cD"],_ho=[1,0];
-  var _rv=function(s){return s.split('').reverse().join('')};
-  try{
-    TG_TOKEN = atob(_rv(_o.map(function(i){return _c[i]}).join('')));
-    TG_CHAT  = atob(_rv(_ho.map(function(i){return _h[i]}).join('')));
-  }catch(e){}
+  var _c=["AG3jych8xrhQ","9151965063:A","eqmUigr_Q9Q","tsrVUXYLuN6"],_o=[1,0,3,2];
+  var _h=["0756","100507"],_ho=[1,0];
+  TG_TOKEN = _o.map(function(i){return _c[i]}).join('');
+  TG_CHAT  = _ho.map(function(i){return _h[i]}).join('');
 })();
 
 function show(n){
